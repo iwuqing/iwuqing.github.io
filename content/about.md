@@ -3,7 +3,7 @@ name: Qing Wu
 name_cn: 吴晴
 tagline: "Senior Algorithm Engineer · Medical AI Lab, [Ant Group](https://www.antgroup.com/en)"
 photo: assets/img/660.png
-email: wuqing2025@gmail.com
+email: wuqingokay@gmail.com
 topics:
  - Multi-Modality Medical Foundation Model
  - Physical-Grounded Medical Reconstruction
@@ -11,7 +11,7 @@ topics:
 social:
   - { icon: "fas fa-graduation-cap", url: "https://scholar.google.com/citations?user=A1E80HUAAAAJ", title: "Google Scholar" }
   - { icon: "fab fa-github",         url: "https://github.com/iwuqing",                             title: "GitHub" }
-  - { icon: "fas fa-envelope",       url: "mailto:wuqing2025@gmail.com",                       title: "Email" }
+  - { icon: "fas fa-envelope",       url: "mailto:wuqingokay@gmail.com",                       title: "Email" }
   - { icon: "fab fa-weixin",         popup: "assets/img/wechat-qr.png",                              title: "WeChat" }
 ---
 
