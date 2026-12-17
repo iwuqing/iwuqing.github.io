@@ -1,0 +1,36 @@
+content/news.md
+  s_4b1b381e4e8d48::t_41d35d72457f55 6-8
+assets/css/style.css
+  s_4b1b381e4e8d48::t_cadafd3512b1b3 148,232
+content/publications/2027-disinr.md
+  s_4b1b381e4e8d48::t_41d35d72457f55 1-9,11
+  s_4b1b381e4e8d48::t_cadafd3512b1b3 10
+build.js
+  s_4b1b381e4e8d48::t_cadafd3512b1b3 157-160
+assets/js/main.js
+  s_4b1b381e4e8d48::t_cadafd3512b1b3 63
+README.md
+  s_4b1b381e4e8d48::t_cadafd3512b1b3 152,173,277-280
+content/publications/_list.json
+  s_4b1b381e4e8d48::t_41d35d72457f55 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6916e35c4242b5a06f2a263517889c79333f8dec",
+  "prompts": {},
+  "sessions": {
+    "s_4b1b381e4e8d48": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a012e0-0aa3-7f71-a6a0-18b16dd1d26d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_41d35d72457f55": 53,
+    "t_cadafd3512b1b3": 54
+  }
+}
