@@ -146,18 +146,24 @@ function renderPublications() {
   }
 
   return visible.map(p => {
-    const badges = (p.badges || []).map(b =>
-      `<span class="badge${b.accent ? ' badge-accent' : ''}">${esc(b.text)}</span>`
+    const authors = (p.authors || '').split(/,\s*/).map(name =>
+      `<span>${mdInline(name)}</span>`
+    ).join(', ');
+    const [venue, ...notes] = p.badges || [];
+    const distinctions = notes.map(b =>
+      `<span class="pub-note">${b.accent ? '<i class="fas fa-award" aria-hidden="true"></i>' : ''}<span>${esc(b.text)}</span></span>`
     ).join('');
     const links = (p.links || []).map(l =>
-      `<a href="${esc(l.url)}" class="paper-link paper-link-${/code/i.test(l.text) ? 'code' : 'paper'}" target="_blank" rel="noopener"><i class="${/code/i.test(l.text) ? 'fas fa-code' : 'far fa-file-alt'}" aria-hidden="true"></i>${esc(l.text)}</a>`
+      `<a href="${esc(l.url)}" class="paper-link" target="_blank" rel="noopener"><i class="${/code/i.test(l.text) ? 'fas fa-code' : 'far fa-file-pdf'}" aria-hidden="true"></i>${esc(l.text)}</a>`
     ).join('');
     return `
       <article class="pub">
         <h3 class="pub-title">${esc(p.title || '')}</h3>
-        <p class="pub-authors">${mdInline(p.authors || '')}</p>
-        ${badges ? `<div class="pub-venue">${badges}</div>` : ''}
-        ${links ? `<p class="pub-links">${links}</p>` : ''}
+        <p class="pub-authors">${authors}</p>
+        <div class="pub-meta">
+          <span class="pub-venue">${esc(venue?.text || p.venue || '')}</span>
+          ${links}${distinctions}
+        </div>
       </article>`;
   }).join('').trim();
 }

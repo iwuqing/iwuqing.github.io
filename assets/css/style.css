@@ -5,7 +5,6 @@
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
   --font-heading: "Noto Serif", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, Georgia, serif;
   --bg: #ffffff;
-  --surface: #ffffff;
   --soft: #f8fafc;
   --text: #1e293b;
   --body-text: #334155;
@@ -14,23 +13,15 @@
   --accent: #9a6a2f;
   --accent-hover: #785022;
   --accent-soft: #f4f1e9;
-  --tag-bg: #f1f5f9;
   --tag-text: #475569;
-  --award-bg: #fffbeb;
+  --award-bg: #fff3c4;
+  --award-border: #ebd285;
   --award-text: #92400e;
-  --award-border: #fde68a;
-  --paper-bg: #eff6ff;
-  --paper-text: #1d4ed8;
-  --paper-border: #bfdbfe;
-  --code-bg: #faf5ff;
-  --code-text: #7e22ce;
-  --code-border: #e9d5ff;
   --shadow: 0 6px 18px rgba(15, 23, 42, .1);
 }
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #0f172a;
-  --surface: #111827;
   --soft: #1e293b;
   --text: #f8fafc;
   --body-text: #cbd5e1;
@@ -39,17 +30,10 @@
   --accent: #e4b976;
   --accent-hover: #f0c674;
   --accent-soft: #2b2830;
-  --tag-bg: #1e293b;
   --tag-text: #cbd5e1;
   --award-bg: #33291b;
+  --award-border: #80632e;
   --award-text: #fcd34d;
-  --award-border: #735b2a;
-  --paper-bg: #172b46;
-  --paper-text: #93c5fd;
-  --paper-border: #294f7a;
-  --code-bg: #2b1c40;
-  --code-text: #d8b4fe;
-  --code-border: #57347d;
   --shadow: 0 6px 18px rgba(0, 0, 0, .25);
 }
 * { box-sizing: border-box; }
@@ -138,38 +122,28 @@ strong { color: var(--text); font-weight: 600; }
 .news-archive summary:hover { color: var(--accent); }
 .news-archive summary span { margin-left: 3px; }
 .news-archive[open] summary { margin-bottom: 16px; }
-/* Paper cards */
-.section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+/* Publication index */
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 18px; }
+.section-heading .section-title { margin: 0; }
 .view-all { font-size: 13px; white-space: nowrap; }
-.view-all i { margin-left: 4px; font-size: 11px; }
-.section-sub { margin: -6px 0 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.pub-list { display: grid; gap: 16px; }
-.pub {
-  min-width: 0;
-  padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, .035); transition: box-shadow .18s ease, border-color .18s ease;
+.view-all i { margin-left: 3px; font-size: 10px; }
+.section-sub { margin: 20px 0 0; color: var(--muted); font-size: 12px; }
+.pub + .pub { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); }
+.pub-venue {
+  padding: 2px 8px; border: 1px solid var(--award-border); border-radius: 4px;
+  background: var(--award-bg); color: var(--award-text);
+  font-size: 12px; line-height: 1.5; font-weight: 600; text-align: center;
 }
-.pub:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); box-shadow: var(--shadow); }
-.pub-title { margin: 0 0 8px; font-family: var(--font-sans); color: var(--text); font-size: 16px; font-weight: 700; line-height: 1.4; }
-.pub:hover .pub-title { color: var(--accent); }
-.pub-authors { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.pub-authors strong { color: var(--text); font-weight: 600; }
-.pub-venue { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
-.badge, .paper-link {
-  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
-  padding: 2px 8px; border: 1px solid var(--border); border-radius: 5px;
-  font-size: 11px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere;
-}
-.badge { background: var(--tag-bg); color: var(--tag-text); }
-.pub-venue .badge:first-child { background: var(--award-bg); color: var(--award-text); border-color: var(--award-border); }
-.badge-accent { background: var(--tag-bg); color: var(--text); border-color: var(--border); }
-.pub-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-.paper-link {
-  border-color: var(--paper-border); color: var(--paper-text); background: var(--paper-bg);
-}
-.paper-link-code { color: var(--code-text); background: var(--code-bg); border-color: var(--code-border); }
-.paper-link:hover { color: var(--paper-text); filter: brightness(.96); }
-.paper-link-code:hover { color: var(--code-text); }
+.pub-title { margin: 0; color: var(--text); font-size: 16px; line-height: 1.4; font-weight: 600; }
+.pub-authors { margin: 5px 0 0; color: var(--body-text); font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+.pub-authors strong { font-weight: 700; }
+.pub-authors span { white-space: nowrap; }
+.pub-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 16px; margin-top: 8px; font-size: 12px; }
+.paper-link, .pub-note { display: inline-flex; gap: 6px; align-items: baseline; }
+.paper-link { color: var(--accent); font-weight: 600; padding: 2px 0; }
+.paper-link:hover, .view-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pub-note { color: var(--tag-text); font-weight: 500; text-wrap: balance; }
+.pub-note i { color: var(--accent); }
 .friends-list { list-style: none; padding: 0; margin: 0; }
 .friends-list li { padding: 12px 0; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--border); }
 .friends-list li:last-child { border-bottom: 0; }
@@ -227,17 +201,10 @@ strong { color: var(--text); font-weight: 600; }
   .news-list li { grid-template-columns: 82px minmax(0, 1fr); gap: 10px; }
   .news-date { font-size: 11px; }
   .news-body { font-size: 13px; }
-  .section-heading { gap: 12px; }
   .view-all { font-size: 12px; }
-  .pub { padding: 12px; }
-  .pub-title { font-size: 14px; }
-  .pub-authors { font-size: 12px; }
-  .badge, .paper-link { font-size: 10px; padding: 2px 6px; }
-}
-@media (max-width: 440px) {
-  .section-heading { align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 14px; }
-  .section-heading .section-title { margin-bottom: 0; }
+  .pub-venue { padding: 1px 7px; }
   .pub-title { font-size: 15px; }
+  .paper-link { padding: 4px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
