@@ -60,7 +60,7 @@
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
-  // ---------- lightbox for publication thumbnails ----------
+  // ---------- lightbox for profile QR codes ----------
   const overlay = document.createElement('div');
   overlay.className = 'lightbox';
   overlay.setAttribute('role', 'dialog');

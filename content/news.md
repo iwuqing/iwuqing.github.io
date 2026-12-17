@@ -3,6 +3,9 @@
 Each item starts with `## <ISO date>` followed by the body (markdown).
 The build sorts items by date, newest first.
 
+## 2026-12-16
+Our paper [DisINR](https://openreview.net/forum?id=GwXU5OgmHd) on disentangled learning for medical image reconstruction was accepted by **ICLR 2027** 🎉
+
 ## 2026-09-29
 One paper on [unsupervised high-resolution 3D MRI motion correction](https://www.sciencedirect.com/science/article/pii/S1361841526004044) was accepted by **Medical Image Analysis** 🎉
 

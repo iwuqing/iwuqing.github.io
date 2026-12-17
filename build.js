@@ -146,7 +146,6 @@ function renderPublications() {
   }
 
   return visible.map(p => {
-    const figureLabel = p.thumb_alt || p.title || '';
     const badges = (p.badges || []).map(b =>
       `<span class="badge${b.accent ? ' badge-accent' : ''}">${esc(b.text)}</span>`
     ).join('');
@@ -155,15 +154,10 @@ function renderPublications() {
     ).join('');
     return `
       <article class="pub">
-        ${p.thumb
-          ? `<button class="pub-thumb" type="button" data-zoom-src="${esc(p.thumb)}" data-zoom-alt="${esc(figureLabel)}" aria-label="Enlarge thumbnail: ${esc(figureLabel)}"><img src="${esc(p.thumb)}" alt="" loading="lazy"/></button>`
-          : `<div class="pub-thumb"></div>`}
-        <div class="pub-body">
-          <h3 class="pub-title">${esc(p.title || '')}</h3>
-          <p class="pub-authors">${mdInline(p.authors || '')}</p>
-          ${badges ? `<div class="pub-venue">${badges}</div>` : ''}
-          ${links ? `<p class="pub-links">${links}</p>` : ''}
-        </div>
+        <h3 class="pub-title">${esc(p.title || '')}</h3>
+        <p class="pub-authors">${mdInline(p.authors || '')}</p>
+        ${badges ? `<div class="pub-venue">${badges}</div>` : ''}
+        ${links ? `<p class="pub-links">${links}</p>` : ''}
       </article>`;
   }).join('').trim();
 }

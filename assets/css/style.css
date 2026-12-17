@@ -145,17 +145,11 @@ strong { color: var(--text); font-weight: 600; }
 .section-sub { margin: -6px 0 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .pub-list { display: grid; gap: 16px; }
 .pub {
-  display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 20px;
+  min-width: 0;
   padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, .035); transition: box-shadow .18s ease, border-color .18s ease;
 }
 .pub:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); box-shadow: var(--shadow); }
-.pub-thumb {
-  width: 100%; height: 132px; display: flex; align-items: center; justify-content: center;
-  padding: 6px; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: #ffffff; cursor: zoom-in;
-}
-.pub-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.pub-body { min-width: 0; }
 .pub-title { margin: 0 0 8px; font-family: var(--font-sans); color: var(--text); font-size: 16px; font-weight: 700; line-height: 1.4; }
 .pub:hover .pub-title { color: var(--accent); }
 .pub-authors { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
@@ -235,8 +229,7 @@ strong { color: var(--text); font-weight: 600; }
   .news-body { font-size: 13px; }
   .section-heading { gap: 12px; }
   .view-all { font-size: 12px; }
-  .pub { grid-template-columns: 108px minmax(0, 1fr); padding: 12px; gap: 12px; }
-  .pub-thumb { height: 108px; padding: 4px; }
+  .pub { padding: 12px; }
   .pub-title { font-size: 14px; }
   .pub-authors { font-size: 12px; }
   .badge, .paper-link { font-size: 10px; padding: 2px 6px; }
@@ -244,8 +237,6 @@ strong { color: var(--text); font-weight: 600; }
 @media (max-width: 440px) {
   .section-heading { align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 14px; }
   .section-heading .section-title { margin-bottom: 0; }
-  .pub { grid-template-columns: 1fr; gap: 14px; }
-  .pub-thumb { height: 150px; }
   .pub-title { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {

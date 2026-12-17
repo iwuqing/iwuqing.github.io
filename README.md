@@ -149,8 +149,7 @@ selected: false    # ← hidden, file kept
 
 ### Add a new publication
 
-1. Drop the thumbnail into `assets/img/papers/`.
-2. Create `content/publications/<year>-<slug>.md`:
+1. Create `content/publications/<year>-<slug>.md`:
 
    ```yaml
    ---
@@ -162,7 +161,6 @@ selected: false    # ← hidden, file kept
      - { text: "NeurIPS 2027" }
      - { text: "Oral", accent: true }       # `accent: true` = highlighted badge
    year: 2027
-   thumb: assets/img/papers/myname.png
    links:
      - { text: "PDF",     url: "https://..." }
      - { text: "Code",    url: "https://..." }
@@ -172,7 +170,7 @@ selected: false    # ← hidden, file kept
 
    Tip: prefer **single quotes** for `authors:` so markdown `*` (used for co-first-author markers) doesn't need to be escaped.
 
-3. Add the file name to `content/publications/_list.json` — the array order is the display order on the page.
+2. Add the file name to `content/publications/_list.json` — the array order is the display order on the page.
 
 ### Add a news item
 
@@ -276,11 +274,10 @@ GitHub 仓库 → **Actions → Build & Deploy → Run workflow → Run workflow
 
 ### 加一篇新论文
 ```bash
-# 1. 把缩略图丢进 assets/img/papers/
-# 2. 复制一个已有 md 改字段
-cp content/publications/2026-riner.md content/publications/2027-newpaper.md
-# 3. 编辑新 md（title / authors / venue / badges / thumb / links）
-# 4. 把文件名加进 content/publications/_list.json 的数组里
+# 1. 复制一个已有 md
+cp content/publications/2027-disinr.md content/publications/2027-newpaper.md
+# 2. 编辑新 md（title / authors / venue / badges / year / links）
+# 3. 把文件名加进 content/publications/_list.json 的数组里
 ```
 
 ### 把已有论文显示/隐藏
