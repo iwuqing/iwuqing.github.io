@@ -150,6 +150,11 @@ function renderPublications() {
       `<span>${mdInline(name)}</span>`
     ).join(', ');
     const [venue, ...notes] = p.badges || [];
+    const label = esc(p.thumb_alt || p.title || '');
+    const thumb = p.thumb ? `
+        <button type="button" class="pub-thumb" data-zoom-src="${esc(p.thumb)}" data-zoom-alt="${label}" aria-label="Enlarge: ${label}">
+          <img src="${esc(p.thumb)}" alt="" loading="lazy"/>
+        </button>` : '';
     const distinctions = notes.map(b =>
       `<span class="pub-note">${b.accent ? '<i class="fas fa-award" aria-hidden="true"></i>' : ''}<span>${esc(b.text)}</span></span>`
     ).join('');
@@ -157,12 +162,14 @@ function renderPublications() {
       `<a href="${esc(l.url)}" class="paper-link" target="_blank" rel="noopener"><i class="${/code/i.test(l.text) ? 'fas fa-code' : 'far fa-file-pdf'}" aria-hidden="true"></i>${esc(l.text)}</a>`
     ).join('');
     return `
-      <article class="pub">
-        <h3 class="pub-title">${esc(p.title || '')}</h3>
-        <p class="pub-authors">${authors}</p>
-        <div class="pub-meta">
-          <span class="pub-venue">${esc(venue?.text || p.venue || '')}</span>
-          ${links}${distinctions}
+      <article class="pub">${thumb}
+        <div class="pub-body">
+          <h3 class="pub-title">${esc(p.title || '')}</h3>
+          <p class="pub-authors">${authors}</p>
+          <div class="pub-meta">
+            <span class="pub-venue">${esc(venue?.text || p.venue || '')}</span>
+            ${links}${distinctions}
+          </div>
         </div>
       </article>`;
   }).join('').trim();

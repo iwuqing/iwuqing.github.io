@@ -161,6 +161,8 @@ selected: false    # ← hidden, file kept
      - { text: "NeurIPS 2027" }
      - { text: "Oral", accent: true }       # `accent: true` = highlighted badge
    year: 2027
+   thumb: assets/img/papers/mypaper-fig1.png  # optional, use a tightly cropped figure
+   thumb_alt: "My paper - Figure 1"
    links:
      - { text: "PDF",     url: "https://..." }
      - { text: "Code",    url: "https://..." }
@@ -276,7 +278,7 @@ GitHub 仓库 → **Actions → Build & Deploy → Run workflow → Run workflow
 ```bash
 # 1. 复制一个已有 md
 cp content/publications/2027-disinr.md content/publications/2027-newpaper.md
-# 2. 编辑新 md（title / authors / venue / badges / year / links）
+# 2. 编辑新 md（title / authors / venue / badges / year / thumb / thumb_alt / links）
 # 3. 把文件名加进 content/publications/_list.json 的数组里
 ```
 

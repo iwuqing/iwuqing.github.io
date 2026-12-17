@@ -1,17 +1,38 @@
 {
+  "disinr-fig5.png": {
+    "figure": "Figure 5",
+    "pdfPage": 8,
+    "source": "https://openreview.net/pdf?id=GwXU5OgmHd",
+    "cropPoints": [119, 81, 495, 248],
+    "dpi": 216
+  },
   "riner-fig1.png": {
     "figure": "Figure 1",
     "pdfPage": 1,
     "source": "https://arxiv.org/pdf/2412.05853",
-    "cropPoints": [343, 215, 532, 298],
-    "dpi": 300
+    "cropPoints": [346, 219, 528, 295],
+    "dpi": 360
   },
   "moner-fig12.png": {
     "figure": "Figure 12",
     "pdfPage": 16,
     "source": "https://arxiv.org/pdf/2409.16921",
-    "cropPoints": [108, 79, 505, 283],
-    "dpi": 300
+    "cropPoints": [110, 81, 504, 281],
+    "dpi": 216
+  },
+  "polyner-fig9.png": {
+    "figure": "Figure 9",
+    "pdfPage": 17,
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2023/file/dbf02b21d77409a2db30e56866a8ab3a-Paper-Conference.pdf",
+    "cropPoints": [108, 87, 504, 234],
+    "dpi": 216
+  },
+  "scope-fig5.png": {
+    "figure": "Figure 5",
+    "pdfPage": 6,
+    "source": "https://arxiv.org/pdf/2209.05483",
+    "cropPoints": [54, 209, 295, 389],
+    "dpi": 288
   },
   "polyner-fig3.png": {
     "figure": "Figure 3",

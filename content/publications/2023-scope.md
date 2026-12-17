@@ -7,9 +7,9 @@ badges:
   - { text: "IEEE TCI 2023" }
   - { text: "Top 25 Most Downloaded Article, Sept. 2023–Sept. 2024", accent: true }
 year: 2023
-thumb: assets/img/papers/scope-fig6.png
-thumb_alt: "SCOPE - Figure 6"
+thumb: assets/img/papers/scope-fig5.png
+thumb_alt: "SCOPE - Figure 5. Dense-view sinogram reconstructions and error maps."
 links:
-  - { text: "PDF",  url: "https://arxiv.org/abs/2209.05483" }
+  - { text: "PDF",  url: "https://arxiv.org/pdf/2209.05483" }
   - { text: "Code", url: "https://github.com/iwuqing/SCOPE" }
 ---
