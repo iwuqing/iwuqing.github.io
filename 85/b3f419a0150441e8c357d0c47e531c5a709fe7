@@ -1,0 +1,16 @@
+assets/css/style.css
+  h_286ca37a92a058 169,172,177-179,204,207-208,216,412,418-422,424,616
+build.js
+  h_286ca37a92a058 7,12,23-31,48-49,51,53-58,61-62,70,145,176-177,179,202,221,223,235,242,248,271-276,281,288,290,295
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "85b3f419a0150441e8c357d0c47e531c5a709fe7",
+  "prompts": {},
+  "humans": {
+    "h_286ca37a92a058": {
+      "author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  }
+}
