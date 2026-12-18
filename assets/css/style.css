@@ -494,7 +494,7 @@ strong, b { color: var(--text); font-weight: 600; }
   white-space: nowrap;
 }
 .meta-dot { color: var(--border-hover); user-select: none; }
-.pub-venue { color: var(--text); font-weight: 600; }
+.pub-venue { color: var(--accent); font-weight: 600; }
 .paper-link {
   color: var(--accent);
   font-weight: 400;
