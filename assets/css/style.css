@@ -287,16 +287,16 @@ strong, b { color: var(--text); font-weight: 600; }
   background: var(--accent);
 }
 .sidebar-friends-list a {
-  color: var(--body-text);
+  color: var(--accent);
   font-weight: 400;
   text-decoration: underline;
-  text-decoration-color: transparent;
+  text-decoration-color: var(--underline);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 .sidebar-friends-list a:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
 }
 .friend-inst { color: var(--muted); }
 
