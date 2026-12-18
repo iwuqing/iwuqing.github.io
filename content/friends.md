@@ -6,5 +6,5 @@ description: "Fortunate to be friends with them :)"
 - [**Lixuan Chen**](https://maopaom.github.io/) — Ph.D Candidate, University of Michigan
 - [**Xuanyu Tian**](https://MeijiTian.github.io/) — Ph.D, ShanghaiTech University
 - [**Chenhe Du**](https://duchenhe.com/) — Ph.D Candidate, ShanghaiTech University
-- [**Ziqi Gao**](https://z7gao.github.io/) — Ph.D Candidate, Yale University
+- [**Ziqi Gao**](https://github.com/z7gao) — Ph.D Candidate, Yale University
 

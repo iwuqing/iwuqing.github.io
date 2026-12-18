@@ -4,10 +4,15 @@
   const btn = document.getElementById('theme-toggle');
   const icon = btn && btn.querySelector('i');
   if (btn) {
-    let stored;
-    try { stored = localStorage.getItem('theme'); } catch {}
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+    const initial = root.getAttribute('data-theme');
+    if (initial) {
+      applyTheme(initial);
+    } else {
+      let stored;
+      try { stored = localStorage.getItem('theme'); } catch {}
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+    }
     btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
@@ -20,7 +25,7 @@
     if (btn) btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   }
 
-  // ---------- navigation ----------
+  // ---------- navigation & scroll-spy ----------
   const menu = document.getElementById('menu-toggle');
   const nav = document.getElementById('site-nav-links');
   function closeMenu() {
@@ -39,7 +44,11 @@
     navLinks.forEach(link => link.addEventListener('click', closeMenu));
     const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
     function updateNavigation() {
-      const active = [...sections].reverse().find(section => section.getBoundingClientRect().top <= 150) || sections[0];
+      if (!sections.length) return;
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+      const active = atBottom
+        ? sections[sections.length - 1]
+        : ([...sections].reverse().find(section => section.getBoundingClientRect().top <= 140) || sections[0]);
       navLinks.forEach(link => {
         if (active && link.getAttribute('href') === '#' + active.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -59,6 +68,30 @@
   // ---------- footer year ----------
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+
+  // ---------- click-to-copy email ----------
+  let toast;
+  let toastTimer;
+  document.addEventListener('click', (e) => {
+    const emailBtn = e.target.closest('[data-copy-email]');
+    if (!emailBtn) return;
+    const addr = emailBtn.getAttribute('data-copy-email');
+    if (!addr) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr).catch(() => {});
+    }
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'copy-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = 'Copied: ' + addr;
+    toast.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 1800);
+  });
 
   // ---------- lightbox for paper figures and profile QR codes ----------
   const overlay = document.createElement('div');
@@ -102,7 +135,6 @@
   });
 
   overlay.addEventListener('click', (e) => {
-    // Click anywhere except the image itself closes the lightbox
     if (e.target === overlay || e.target === closeBtn) closeLightbox();
   });
 

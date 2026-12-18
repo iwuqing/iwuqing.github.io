@@ -6,10 +6,18 @@
 <title>{{title}}</title>
 <meta name="description" content="{{description}}" />
 <meta name="author" content="{{author}}" />
+<meta property="og:title" content="{{title}}" />
+<meta property="og:description" content="{{description}}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://iwuqing.github.io/" />
+<meta property="og:image" content="https://iwuqing.github.io/assets/img/660.png" />
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+<script>
+(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(d?'dark':'light'));}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Noto+Serif+SC:wght@600&family=Noto+Serif:wght@600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -18,17 +26,18 @@
 
 <nav class="navbar">
   <div class="nav-inner">
-    <a href="#top" class="nav-brand">
-      <span>Qing Wu</span>
-    </a>
+    <a href="#top" class="nav-brand"><span>Qing Wu</span></a>
     <div id="site-nav-links" class="nav-links">
       <a href="#about">About</a>
-      <a href="friends/">Friends</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
       <i class="fas fa-moon" aria-hidden="true"></i>
     </button>
-    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav-links" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav-links" aria-expanded="false">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
   </div>
 </nav>
 
@@ -36,34 +45,34 @@
   {{profile}}
   <div class="page-content">
 
-  <section id="about" class="section">
-    <h2 class="section-title">About</h2>
-    <div class="about-copy">
-      {{about}}
-    </div>
-  </section>
+    <section id="about" class="section">
+      <h2 class="section-title">About</h2>
+      <div class="about-copy">
+        {{about}}
+      </div>
+    </section>
 
-  <section id="news" class="section">
-    <h2 class="section-title">News</h2>
-    {{news}}
-  </section>
+    <section id="news" class="section">
+      <h2 class="section-title">News</h2>
+      {{news}}
+    </section>
 
-  <section id="publications" class="section">
-    <div class="section-heading">
-      <h2 class="section-title">Selected Publications</h2>
-      <a class="view-all" href="https://scholar.google.com/citations?user=A1E80HUAAAAJ" target="_blank" rel="noopener">Google Scholar <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-    </div>
-    <div class="pub-list">
-      {{publications}}
-    </div>
-    <p class="section-sub">* indicates equal contribution.</p>
-  </section>
+    <section id="publications" class="section">
+      <div class="section-heading">
+        <h2 class="section-title">Selected&nbsp;Publications</h2>
+        <a class="view-all" href="https://scholar.google.com/citations?user=A1E80HUAAAAJ" target="_blank" rel="noopener">Google&nbsp;Scholar&nbsp;<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </div>
+      <div class="pub-list">
+        {{publications}}
+      </div>
+      <p class="section-sub">*&nbsp;indicates equal&nbsp;contribution.</p>
+    </section>
 
   </div>
 </main>
 
 <footer class="site-footer">
-  <p>© <span id="year"></span> Qing Wu · Built with plain HTML/CSS — hosted on GitHub Pages.</p>
+  <p>©&nbsp;<span id="year"></span>&nbsp;Qing&nbsp;Wu · Built with plain HTML/CSS — hosted on GitHub&nbsp;Pages.</p>
 </footer>
 
 <script src="assets/js/main.js"></script>
