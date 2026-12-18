@@ -1,30 +1,4 @@
 (function () {
-  // ---------- theme ----------
-  const root = document.documentElement;
-  const btn = document.getElementById('theme-toggle');
-  const icon = btn && btn.querySelector('i');
-  if (btn) {
-    const initial = root.getAttribute('data-theme');
-    if (initial) {
-      applyTheme(initial);
-    } else {
-      let stored;
-      try { stored = localStorage.getItem('theme'); } catch {}
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(stored || (prefersDark ? 'dark' : 'light'));
-    }
-    btn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try { localStorage.setItem('theme', next); } catch {}
-    });
-  }
-  function applyTheme(mode) {
-    root.setAttribute('data-theme', mode);
-    if (icon) icon.className = mode === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-    if (btn) btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  }
-
   // ---------- navigation & scroll-spy ----------
   const menu = document.getElementById('menu-toggle');
   const nav = document.getElementById('site-nav-links');
