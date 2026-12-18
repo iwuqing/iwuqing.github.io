@@ -404,8 +404,15 @@ strong, b { color: var(--text); font-weight: 600; }
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   margin-bottom: 16px;
+}
+.section-title-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 .section-heading .section-title { margin: 0; }
 .view-all {
@@ -516,9 +523,10 @@ strong, b { color: var(--text); font-weight: 600; }
   text-wrap: pretty;
 }
 .section-sub {
-  margin: 16px 0 0;
+  margin: 0;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 400;
   white-space: nowrap;
 }
 
