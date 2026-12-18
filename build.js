@@ -3,13 +3,13 @@
  * Build the homepage:
  *   - read src/index.template.html & src/friends.template.html
  *   - render content/about.md, news.md, friends.md, publications/*.md
- *   - apply anti-orphan / anti-lone-symbol typographic bindings
  *   - copy assets/ → dist/assets/
- *   - write dist/index.html & dist/friends/index.html
+ *   - write dist/index.html & dist/friends/index.html with asset cache-busting hashes
  */
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const yaml = require('js-yaml');
 const { marked } = require('marked');
 
@@ -19,6 +19,15 @@ const DIST = path.join(ROOT, 'dist');
 // ---------- helpers ----------
 
 function read(p) { return fs.readFileSync(p, 'utf8'); }
+
+function fileHash(relPath) {
+  try {
+    const buf = fs.readFileSync(path.join(ROOT, relPath));
+    return crypto.createHash('md5').update(buf).digest('hex').slice(0, 8);
+  } catch {
+    return '';
+  }
+}
 
 function parseFrontmatter(text) {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -36,71 +45,21 @@ function esc(s) {
 }
 
 /**
- * HTML-safe anti-orphan & anti-lone-symbol binder:
- * - Prevents trailing emojis, dashes, '+' operators, dates, honorifics, or venue+year tokens
- *   from wrapping onto a new line as an isolated symbol or lone fragment.
- * - Binds the final two words of a block (across inline HTML tags) with \u00A0 so a single word
- *   never sits isolated on the last line.
+ * Light touch: ONLY prevent standalone trailing emoji symbols (🎉, 🎇, 💥, 🎓, 🌈)
+ * from dropping onto a new line by themselves. Leave all words free to wrap naturally.
  */
-function polishTypography(html) {
+function glueStandaloneEmoji(html) {
   if (!html) return '';
-  const parts = String(html).split(/(<[^>]+>)/g);
-
-  for (let i = 0; i < parts.length; i += 2) {
-    let t = parts[i];
-    if (!t) continue;
-    t = t.replace(/\s+(?=[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}])/gu, '\u00A0');
-    t = t.replace(/\s+([—–])/g, '\u00A0$1');
-    t = t.replace(/\s+\+\s+/g, '\u00A0+\u00A0');
-    t = t.replace(/\b(Dr\.|Prof\.)\s+/g, '$1\u00A0');
-    t = t.replace(/\b(Le)\s+(Lu)\b/g, '$1\u00A0$2');
-    t = t.replace(/\b(Yuyao)\s+(Zhang)\b/g, '$1\u00A0$2');
-    t = t.replace(/\b(Jan\.?|Feb\.?|Mar\.?|Apr\.?|May|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Sept\.?|Oct\.?|Nov\.?|Dec\.?)\s+(\d)/g, '$1\u00A0$2');
-    t = t.replace(/\b(ICLR|ICML|AAAI|NeurIPS|MICCAI|IEEE|ISBI|TCI|TMI|Top|TOP|Plan|3D|2D)\s+([A-Z0-9%])/g, '$1\u00A0$2');
-    parts[i] = t;
-  }
-
-  let seenTrailingWord = false;
-  for (let i = parts.length - 1; i >= 0; i -= 2) {
-    const t = parts[i];
-    if (!t) continue;
-    if (!seenTrailingWord) {
-      if (/\S/.test(t)) {
-        seenTrailingWord = true;
-        const m = t.match(/^(.*\S) +(\S+)$/s);
-        if (m) {
-          parts[i] = `${m[1]}\u00A0${m[2]}`;
-          break;
-        }
-        if (/^ +\S/.test(t)) {
-          parts[i] = t.replace(/^ +/, '\u00A0');
-          break;
-        }
-      }
-    } else {
-      if (/ $/.test(t)) {
-        parts[i] = t.replace(/ +$/, '\u00A0');
-        break;
-      }
-      const m = t.match(/^(.*\S) +(\S*)$/s);
-      if (m) {
-        parts[i] = `${m[1]}\u00A0${m[2]}`;
-        break;
-      }
-    }
-  }
-
-  return parts.join('');
+  return String(html)
+    .split(/(<[^>]+>)/g)
+    .map((part, idx) => (idx % 2 === 0
+      ? part.replace(/\s+(?=[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}])/gu, '\u00A0')
+      : part))
+    .join('');
 }
 
-function mdProse(text) {
-  const raw = marked.parse(text || '');
-  return raw.replace(/<p>([\s\S]*?)<\/p>/g, (_, inner) => `<p>${polishTypography(inner.trim())}</p>`);
-}
-
-function mdInline(text) {
-  return polishTypography(marked.parseInline(text || ''));
-}
+function md(text)       { return glueStandaloneEmoji(marked.parse(text || '')); }
+function mdInline(text) { return glueStandaloneEmoji(marked.parseInline(text || '')); }
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -108,7 +67,7 @@ function formatDate(iso) {
   if (isNaN(d)) return String(iso);
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const dd = String(d.getUTCDate()).padStart(2, '0');
-  return `${months[d.getUTCMonth()]}\u00A0${dd},\u00A0${d.getUTCFullYear()}`;
+  return `${months[d.getUTCMonth()]} ${dd}, ${d.getUTCFullYear()}`;
 }
 
 function isoKey(iso) {
@@ -183,11 +142,10 @@ function renderFriendsData() {
         <div class="sidebar-friends" aria-label="Friends">
           <h2 class="sidebar-friends-title">Friends</h2>
           <ul class="sidebar-friends-list">${parsed.map(f => `
-            <li><a href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.fullAff)}">${esc(f.name)}</a>${f.shortInst ? `<span class="friend-inst">\u00A0·\u00A0${esc(f.shortInst)}</span>` : ''}</li>`).join('')}
+            <li><a href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.fullAff)}">${esc(f.name)}</a>${f.shortInst ? `<span class="friend-inst"> · ${esc(f.shortInst)}</span>` : ''}</li>`).join('')}
           </ul>
         </div>` : '';
 
-  const html = mdProse(body);
   const inner = marked.parse(body).replace(/^\s*<ul>\s*/, '').replace(/\s*<\/ul>\s*$/, '');
   return { sub: fm.description || '', list: inner, sidebarHtml };
 }
@@ -204,7 +162,6 @@ function renderAbout(sidebarFriendsHtml) {
   }).join('');
 
   const [emailUser, emailDomain] = (fm.email || '').split('@');
-  const [role, ...affiliation] = String(fm.tagline || '').split(/\s*·\s*/);
   const dims = fm.photo ? readPngDimensions(fm.photo) : null;
   const sizeAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
 
@@ -214,14 +171,12 @@ function renderAbout(sidebarFriendsHtml) {
         <img class="profile-photo" src="${esc(fm.photo)}" alt="Photo of ${esc(fm.name)}"${sizeAttrs} fetchpriority="high" decoding="async" />
         <div class="profile-identity">
           <h1>${esc(fm.name || '')}${fm.name_cn ? `<span class="cn">${esc(fm.name_cn)}</span>` : ''}</h1>
-          <p class="profile-role">${mdInline(role)}</p>
-          ${affiliation.length ? `<p class="profile-affiliation">${mdInline(affiliation.join(' · '))}</p>` : ''}
         </div>
         ${socials ? `<div class="social-row">${socials}</div>` : ''}
-        ${fm.email ? `<div><button type="button" class="profile-email" data-copy-email="${esc(fm.email)}" title="Click to copy email">${esc(emailUser)}\u00A0<span class="at">[at]</span>\u00A0${esc(emailDomain)}</button></div>` : ''}
-        <div><a class="profile-cv" href="assets/pdf/WQ_CV.pdf" target="_blank" rel="noopener">Curriculum\u00A0Vitae</a></div>${sidebarFriendsHtml}
+        ${fm.email ? `<div><button type="button" class="profile-email" data-copy-email="${esc(fm.email)}" title="Click to copy email">${esc(emailUser)} <span class="at">[at]</span> ${esc(emailDomain)}</button></div>` : ''}
+        <div><a class="profile-cv" href="assets/pdf/WQ_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae</a></div>${sidebarFriendsHtml}
       </aside>`.trim(),
-    about: `${mdProse(body)}${topics ? `<ul class="topic-list">${topics}</ul>` : ''}`,
+    about: `${md(body)}${topics ? `<ul class="topic-list">${topics}</ul>` : ''}`,
   };
 }
 
@@ -244,7 +199,7 @@ function renderNews() {
   const latestCount = 6;
   return `<ul class="news-list">${rows.slice(0, latestCount).join('')}</ul>${rows.length > latestCount ? `
     <details class="news-archive">
-      <summary>Earlier\u00A0news<span>(${rows.length - latestCount})</span></summary>
+      <summary>Earlier news<span>(${rows.length - latestCount})</span></summary>
       <ul class="news-list">${rows.slice(latestCount).join('')}</ul>
     </details>` : ''}`;
 }
@@ -263,12 +218,9 @@ function renderPublications() {
   }
 
   return visible.map(p => {
-    const authorTokens = (p.authors || '').split(/,\s*/).map(name =>
+    const authors = (p.authors || '').split(/,\s*/).map(name =>
       `<span class="author-item">${marked.parseInline(name)}</span>`
-    );
-    const authors = authorTokens.length >= 4
-      ? authorTokens.slice(0, -2).join(', ') + ', ' + authorTokens.slice(-2).join(',\u00A0')
-      : authorTokens.join(', ');
+    ).join(', ');
 
     const [venue, ...notes] = p.badges || [];
     const label = esc(p.thumb_alt || p.title || '');
@@ -280,20 +232,20 @@ function renderPublications() {
     // Atomic primary metadata cluster (Venue · PDF · Code) so '·' never dangles on line wrap
     const primaryParts = [];
     const venueText = venue?.text || p.venue || '';
-    if (venueText) primaryParts.push(`<span class="pub-venue">${polishTypography(esc(venueText))}</span>`);
+    if (venueText) primaryParts.push(`<span class="pub-venue">${esc(venueText)}</span>`);
     for (const l of (p.links || [])) {
       primaryParts.push(`<a href="${esc(l.url)}" class="paper-link" target="_blank" rel="noopener">${esc(l.text)}</a>`);
     }
     const primaryCluster = `<span class="pub-meta-primary">${primaryParts.join('<span class="meta-dot" aria-hidden="true">·</span>')}</span>`;
 
     const distinctions = notes.map(b =>
-      `<span class="pub-note">${polishTypography(esc(b.text))}</span>`
+      `<span class="pub-note">${esc(b.text)}</span>`
     ).join('');
 
     return `
       <article class="pub">${thumb}
         <div class="pub-body">
-          <h3 class="pub-title">${polishTypography(esc(p.title || ''))}</h3>
+          <h3 class="pub-title">${esc(p.title || '')}</h3>
           <p class="pub-authors">${authors}</p>
           <div class="pub-meta">
             ${primaryCluster}${distinctions}
@@ -316,25 +268,31 @@ function build() {
     author:      aboutFm.name             || '',
   };
 
+  const cssVer = fileHash('assets/css/style.css');
+  const jsVer = fileHash('assets/js/main.js');
+  const withAssetHashes = (html) => html
+    .replace(/(assets\/css\/style\.css)(?=["'])/g, `$1?v=${cssVer}`)
+    .replace(/(assets\/js\/main\.js)(?=["'])/g, `$1?v=${jsVer}`);
+
   const tmpl = read(path.join(ROOT, 'src/index.template.html'));
   const friends = renderFriendsData();
   const about = renderAbout(friends.sidebarHtml);
 
-  const rendered = tmpl
+  const rendered = withAssetHashes(tmpl
     .replaceAll('{{title}}',       esc(meta.title))
     .replaceAll('{{description}}', esc(meta.description))
     .replaceAll('{{author}}',      esc(meta.author))
     .replace('{{profile}}',        about.profile)
     .replace('{{about}}',          about.about)
     .replace('{{news}}',           renderNews())
-    .replace('{{publications}}',   renderPublications());
+    .replace('{{publications}}',   renderPublications()));
 
-  const renderedFriends = read(path.join(ROOT, 'src/friends.template.html'))
+  const renderedFriends = withAssetHashes(read(path.join(ROOT, 'src/friends.template.html'))
     .replaceAll('{{title}}',       esc(`Friends | ${meta.author}`))
     .replaceAll('{{description}}', esc(friends.sub))
     .replaceAll('{{author}}',      esc(meta.author))
     .replace('{{friends_sub}}',    esc(friends.sub))
-    .replace('{{friends}}',        friends.list);
+    .replace('{{friends}}',        friends.list));
 
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
