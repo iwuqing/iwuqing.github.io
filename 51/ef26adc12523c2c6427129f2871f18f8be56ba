@@ -1,0 +1,26 @@
+assets/css/style.css
+  s_4b1b381e4e8d48::t_fda423c3e25975 133-134,139,216,222-223
+  s_4b1b381e4e8d48::t_9e4d26d5e51809 138,217,224
+  s_4b1b381e4e8d48::t_b59b5e40e25075 225
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "51ef26adc12523c2c6427129f2871f18f8be56ba",
+  "prompts": {},
+  "sessions": {
+    "s_4b1b381e4e8d48": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a012e0-0aa3-7f71-a6a0-18b16dd1d26d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_63a4b9040a5900": 65,
+    "t_9e4d26d5e51809": 66,
+    "t_fda423c3e25975": 64
+  }
+}

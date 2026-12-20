@@ -1,0 +1,14 @@
+assets/css/style.css
+  h_286ca37a92a058 290,293,298-299
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "47b7a1a84f1ae3cf8afb809368bc9fc8ca43db12",
+  "prompts": {},
+  "humans": {
+    "h_286ca37a92a058": {
+      "author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  }
+}

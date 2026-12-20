@@ -1,0 +1,39 @@
+build.js
+  s_4b1b381e4e8d48::t_c31214df77c3a6 149-151,154
+  s_4b1b381e4e8d48::t_797a00a87c99dc 162-165
+  s_4b1b381e4e8d48::t_ebf3d90397957f 152-153,157,166
+src/index.template.html
+  s_4b1b381e4e8d48::t_ebf3d90397957f 54,59
+assets/css/style.css
+  s_4b1b381e4e8d48::t_e8ced03607ab1c 126-127,129-130,132,135-136,142-144,146,207
+  s_4b1b381e4e8d48::t_aba9772a493342 137
+  s_4b1b381e4e8d48::t_18bf9ac5b1ac7e 17
+  s_4b1b381e4e8d48::t_c31214df77c3a6 140,145
+  s_4b1b381e4e8d48::t_797a00a87c99dc 125,131,133,138-139,141,205
+  s_4b1b381e4e8d48::t_60fd96ddef7e91 18,35,134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "5e57d99a9ad6c4851ee64eb83d13dca404c5129a",
+  "prompts": {},
+  "sessions": {
+    "s_4b1b381e4e8d48": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a012e0-0aa3-7f71-a6a0-18b16dd1d26d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_18bf9ac5b1ac7e": 55,
+    "t_60fd96ddef7e91": 57,
+    "t_797a00a87c99dc": 58,
+    "t_aba9772a493342": 60,
+    "t_c31214df77c3a6": 55,
+    "t_e8ced03607ab1c": 55,
+    "t_ebf3d90397957f": 55
+  }
+}

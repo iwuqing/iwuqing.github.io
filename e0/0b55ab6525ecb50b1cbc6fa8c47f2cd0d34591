@@ -1,0 +1,38 @@
+content/publications/2023-scope.md
+  s_4b1b381e4e8d48::t_432c7bf85ff0a8 10-11
+  s_4b1b381e4e8d48::t_34061d16408777 13
+content/publications/2027-disinr.md
+  s_4b1b381e4e8d48::t_432c7bf85ff0a8 9-10
+content/publications/2023-polyner.md
+  s_4b1b381e4e8d48::t_432c7bf85ff0a8 9-10
+README.md
+  s_4b1b381e4e8d48::t_432c7bf85ff0a8 164-165,281
+assets/css/style.css
+  s_4b1b381e4e8d48::t_34061d16408777 131-141,215-216
+assets/img/papers/figure-sources.json
+  s_4b1b381e4e8d48::t_432c7bf85ff0a8 2-8,13-14,20-35
+assets/js/main.js
+  s_4b1b381e4e8d48::t_432c7bf85ff0a8 63
+build.js
+  s_4b1b381e4e8d48::t_34061d16408777 153-157,165-172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "e00b55ab6525ecb50b1cbc6fa8c47f2cd0d34591",
+  "prompts": {},
+  "sessions": {
+    "s_4b1b381e4e8d48": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a012e0-0aa3-7f71-a6a0-18b16dd1d26d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_34061d16408777": 63,
+    "t_432c7bf85ff0a8": 62
+  }
+}
