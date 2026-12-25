@@ -223,33 +223,37 @@ function renderPublications() {
     ).join(', ');
 
     const [venue, ...notes] = p.badges || [];
+    const venueText = venue?.text || p.venue || '';
     const label = esc(p.thumb_alt || p.title || '');
     const thumb = p.thumb ? `
         <button type="button" class="pub-thumb" data-zoom-src="${esc(p.thumb)}" data-zoom-alt="${label}" aria-label="Enlarge: ${label}">
+          ${venueText ? `<span class="pub-venue-tag">${esc(venueText)}</span>` : ''}
           <img src="${esc(p.thumb)}" alt="" loading="lazy" />
         </button>` : '';
 
-    // Atomic primary metadata cluster (Venue · PDF · Code) so '·' never dangles on line wrap
+    // Atomic primary metadata cluster (PDF · Code, plus fallback venue if no thumbnail)
     const primaryParts = [];
-    const venueText = venue?.text || p.venue || '';
-    if (venueText) primaryParts.push(`<span class="pub-venue">${esc(venueText)}</span>`);
+    if (!p.thumb && venueText) primaryParts.push(`<span class="pub-venue">${esc(venueText)}</span>`);
     for (const l of (p.links || [])) {
       primaryParts.push(`<a href="${esc(l.url)}" class="paper-link" target="_blank" rel="noopener">${esc(l.text)}</a>`);
     }
-    const primaryCluster = `<span class="pub-meta-primary">${primaryParts.join('<span class="meta-dot" aria-hidden="true">·</span>')}</span>`;
+    const primaryCluster = primaryParts.length
+      ? `<span class="pub-meta-primary">${primaryParts.join('<span class="meta-dot" aria-hidden="true">·</span>')}</span>`
+      : '';
 
     const distinctions = notes.map(b =>
       `<span class="pub-note">${esc(b.text)}</span>`
     ).join('');
+    const metaRow = (primaryCluster || distinctions) ? `
+          <div class="pub-meta">
+            ${primaryCluster}${distinctions}
+          </div>` : '';
 
     return `
       <article class="pub">${thumb}
         <div class="pub-body">
           <h3 class="pub-title">${esc(p.title || '')}</h3>
-          <p class="pub-authors">${authors}</p>
-          <div class="pub-meta">
-            ${primaryCluster}${distinctions}
-          </div>
+          <p class="pub-authors">${authors}</p>${metaRow}
         </div>
       </article>`;
   }).join('').trim();
