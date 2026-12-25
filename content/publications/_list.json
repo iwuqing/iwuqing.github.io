@@ -2,6 +2,7 @@
   "_comment": "Order of publications shown on the page (top → bottom). To add a new paper: create content/publications/<slug>.md and add its file name here. To hide a paper without deleting it, set selected: false in its md frontmatter — it will be skipped automatically.",
   "publications": [
     "2027-disinr.md",
+    "2026-jsolver.md",
     "2026-riner.md",
     "2025-moner.md",
     "2023-polyner.md",

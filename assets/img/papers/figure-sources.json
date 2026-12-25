@@ -1,4 +1,10 @@
 {
+  "jsolver-fig4.png": {
+    "figure": "Figure 4",
+    "pdfPage": 6,
+    "source": "https://arxiv.org/pdf/2505.08123",
+    "dpi": 180
+  },
   "disinr-fig5.png": {
     "figure": "Figure 5",
     "pdfPage": 8,

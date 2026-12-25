@@ -3,6 +3,9 @@
 Each item starts with `## <ISO date>` followed by the body (markdown).
 The build sorts items by date, newest first.
 
+## 2026-12-21
+Our paper [JSolver](https://arxiv.org/abs/2505.08123) on joint spectrum estimation and multi-material decomposition from single-energy CT projections was accepted by **IEEE Transactions on Image Processing** 🎉
+
 ## 2026-12-16
 Our paper [DisINR](https://openreview.net/forum?id=GwXU5OgmHd) on disentangled learning for medical image reconstruction was accepted by **ICLR 2027** 🎉
 
