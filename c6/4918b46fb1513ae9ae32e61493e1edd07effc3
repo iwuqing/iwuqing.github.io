@@ -1,0 +1,31 @@
+assets/img/papers/figure-sources.json
+  s_05780a7e102695::t_795a1fe3bb80b8 2-7
+content/publications/2026-jsolver.md
+  s_05780a7e102695::t_f180e875a43b69 1-14
+content/publications/_list.json
+  s_05780a7e102695::t_6aac5592551e48 5
+content/news.md
+  s_05780a7e102695::t_3543c977b6027c 6-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "c64918b46fb1513ae9ae32e61493e1edd07effc3",
+  "prompts": {},
+  "sessions": {
+    "s_05780a7e102695": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "5a35f4a5-1a7c-482f-8b33-f12d00afbc35",
+        "model": "gemini-4-carbon-high"
+      },
+      "human_author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3543c977b6027c": 20,
+    "t_6aac5592551e48": 20,
+    "t_795a1fe3bb80b8": 20,
+    "t_f180e875a43b69": 20
+  }
+}
