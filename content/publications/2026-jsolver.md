@@ -2,9 +2,9 @@
 selected: true
 title: "JSolver: Joint Spectrum Estimation and Multi-Material Decomposition from Single-Energy CT Projections"
 authors: "**Qing Wu**, Hongjiang Wei, Jingyi Yu, S. Kevin Zhou, Yuyao Zhang"
-venue: "IEEE TIP 2026"
+venue: "IEEE TIP"
 badges:
-  - { text: "IEEE TIP 2026" }
+  - { text: "IEEE TIP" }
 year: 2026
 thumb: assets/img/papers/jsolver-fig4.png
 thumb_alt: "JSolver - Figure 4. Experimental setup for the real-world solution phantoms."

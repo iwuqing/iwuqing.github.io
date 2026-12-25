@@ -2,9 +2,9 @@
 selected: false
 title: "An Arbitrary Scale Super-Resolution Approach for 3D MR Images via Implicit Neural Representation"
 authors: "**Qing Wu**, Yuwei Li, Yawen Sun, Yan Zhou, Hongjiang Wei, Jingyi Yu, Yuyao Zhang"
-venue: "IEEE J-BHI 2023"
+venue: "IEEE J-BHI"
 badges:
-  - { text: "IEEE J-BHI 2023" }
+  - { text: "IEEE J-BHI" }
 year: 2023
 thumb: assets/img/papers/arssr_cover.jpg
 links:
