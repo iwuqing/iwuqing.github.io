@@ -274,9 +274,11 @@ function build() {
 
   const cssVer = fileHash('assets/css/style.css');
   const jsVer = fileHash('assets/js/main.js');
+  const cvVer = fileHash('assets/pdf/WQ_CV.pdf');
   const withAssetHashes = (html) => html
     .replace(/(assets\/css\/style\.css)(?=["'])/g, `$1?v=${cssVer}`)
-    .replace(/(assets\/js\/main\.js)(?=["'])/g, `$1?v=${jsVer}`);
+    .replace(/(assets\/js\/main\.js)(?=["'])/g, `$1?v=${jsVer}`)
+    .replace(/(assets\/pdf\/WQ_CV\.pdf)(?=["'])/g, `$1?v=${cvVer}`);
 
   const tmpl = read(path.join(ROOT, 'src/index.template.html'));
   const friends = renderFriendsData();
