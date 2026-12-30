@@ -1,0 +1,36 @@
+build.js
+  s_05780a7e102695::t_4ae0c5ebf344d1 167-172,183,286-289
+cv/CV_QingWu_EN.tex
+  s_05780a7e102695::t_ad8e8a0a4dc8d7 241
+  s_05780a7e102695::t_7b433ec1ddc8c6 1-240,242-247
+assets/css/style.css
+  s_05780a7e102695::t_245b799b2ba66e 219-229
+content/about.md
+  s_05780a7e102695::t_edd5f90bf81d1d 7-8
+cv/CV_QingWu_CN.tex
+  s_05780a7e102695::t_ca59f0275cc3c3 280
+  s_05780a7e102695::t_d709631d8f04f2 1-279,281-286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "3caa822dc49e272b3dc67bbd3696d737bf5475c6",
+  "prompts": {},
+  "sessions": {
+    "s_05780a7e102695": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "5a35f4a5-1a7c-482f-8b33-f12d00afbc35",
+        "model": "gemini-4-carbon-high"
+      },
+      "human_author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_245b799b2ba66e": 26,
+    "t_4ae0c5ebf344d1": 25,
+    "t_ad8e8a0a4dc8d7": 26,
+    "t_ca59f0275cc3c3": 26,
+    "t_edd5f90bf81d1d": 25
+  }
+}

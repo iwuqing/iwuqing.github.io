@@ -1,0 +1,37 @@
+content/publications/_list.json
+  s_05780a7e102695::t_b303f7c80b1b5c 5
+content/publications/2023-tcas.md
+  s_05780a7e102695::t_8901c16fdfc19c 5,7
+content/publications/2023-arssr.md
+  s_05780a7e102695::t_d3aa4079c6503f 5,7
+content/publications/2026-jsolver.md
+  s_05780a7e102695::t_aa643d85d4bf43 5,7
+content/publications/2023-scope.md
+  s_05780a7e102695::t_a19841e906e36b 5,7
+content/publications/2023-hbm.md
+  s_05780a7e102695::t_70ca0a7e2a3369 5,7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "a9b1fdc60df09e3e6f4cb7a013332cd6924fa543",
+  "prompts": {},
+  "sessions": {
+    "s_05780a7e102695": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "5a35f4a5-1a7c-482f-8b33-f12d00afbc35",
+        "model": "gemini-4-carbon-high"
+      },
+      "human_author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_70ca0a7e2a3369": 21,
+    "t_8901c16fdfc19c": 21,
+    "t_a19841e906e36b": 21,
+    "t_aa643d85d4bf43": 21,
+    "t_b303f7c80b1b5c": 21,
+    "t_d3aa4079c6503f": 21
+  }
+}
