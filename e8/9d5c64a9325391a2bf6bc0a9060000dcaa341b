@@ -1,0 +1,25 @@
+build.js
+  s_05780a7e102695::t_5426c5f137aff6 169-171
+assets/css/style.css
+  s_05780a7e102695::t_0e92747c37d337 223-229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "e89d5c64a9325391a2bf6bc0a9060000dcaa341b",
+  "prompts": {},
+  "sessions": {
+    "s_05780a7e102695": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "5a35f4a5-1a7c-482f-8b33-f12d00afbc35",
+        "model": "gemini-4-carbon-high"
+      },
+      "human_author": "iwuqing <wuqing2025@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0e92747c37d337": 28,
+    "t_5426c5f137aff6": 28
+  }
+}
