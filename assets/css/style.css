@@ -220,7 +220,13 @@ strong, b { color: var(--text); font-weight: 600; }
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
+}
+.cv-label {
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 400;
+  white-space: nowrap;
 }
 .cv-sep {
   color: var(--border-hover);

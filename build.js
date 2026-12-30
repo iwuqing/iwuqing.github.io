@@ -166,10 +166,9 @@ function renderAbout(sidebarFriendsHtml) {
   const sizeAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
   const cvEn = fm.cv_en || 'assets/pdf/CV_QingWu_EN.pdf';
   const cvCn = fm.cv_cn || '';
-  const cvLinks = [
-    `<a class="profile-cv" href="${esc(cvEn)}" target="_blank" rel="noopener">Curriculum Vitae</a>`,
-    ...(cvCn ? [`<a class="profile-cv" href="${esc(cvCn)}" target="_blank" rel="noopener">中文简历</a>`] : []),
-  ].join('<span class="cv-sep" aria-hidden="true">·</span>');
+  const cvLinks = cvCn
+    ? `<span class="cv-label">Curriculum Vitae:</span><a class="profile-cv" href="${esc(cvEn)}" target="_blank" rel="noopener" aria-label="Curriculum Vitae (English)">EN</a><span class="cv-sep" aria-hidden="true">·</span><a class="profile-cv" href="${esc(cvCn)}" target="_blank" rel="noopener" aria-label="Curriculum Vitae (Chinese)">CN</a>`
+    : `<a class="profile-cv" href="${esc(cvEn)}" target="_blank" rel="noopener">Curriculum Vitae</a>`;
 
   return {
     profile: `
