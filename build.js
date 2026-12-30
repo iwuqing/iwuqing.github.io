@@ -164,6 +164,12 @@ function renderAbout(sidebarFriendsHtml) {
   const [emailUser, emailDomain] = (fm.email || '').split('@');
   const dims = fm.photo ? readPngDimensions(fm.photo) : null;
   const sizeAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
+  const cvEn = fm.cv_en || 'assets/pdf/CV_QingWu_EN.pdf';
+  const cvCn = fm.cv_cn || '';
+  const cvLinks = [
+    `<a class="profile-cv" href="${esc(cvEn)}" target="_blank" rel="noopener">Curriculum Vitae</a>`,
+    ...(cvCn ? [`<a class="profile-cv" href="${esc(cvCn)}" target="_blank" rel="noopener">中文简历</a>`] : []),
+  ].join('<span class="cv-sep" aria-hidden="true">·</span>');
 
   return {
     profile: `
@@ -174,7 +180,7 @@ function renderAbout(sidebarFriendsHtml) {
         </div>
         ${socials ? `<div class="social-row">${socials}</div>` : ''}
         ${fm.email ? `<div><button type="button" class="profile-email" data-copy-email="${esc(fm.email)}" title="Click to copy email">${esc(emailUser)} <span class="at">[at]</span> ${esc(emailDomain)}</button></div>` : ''}
-        <div><a class="profile-cv" href="assets/pdf/WQ_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae</a></div>${sidebarFriendsHtml}
+        <div class="profile-cv-row">${cvLinks}</div>${sidebarFriendsHtml}
       </aside>`.trim(),
     about: `${md(body)}${topics ? `<ul class="topic-list">${topics}</ul>` : ''}`,
   };
@@ -274,11 +280,13 @@ function build() {
 
   const cssVer = fileHash('assets/css/style.css');
   const jsVer = fileHash('assets/js/main.js');
-  const cvVer = fileHash('assets/pdf/WQ_CV.pdf');
   const withAssetHashes = (html) => html
     .replace(/(assets\/css\/style\.css)(?=["'])/g, `$1?v=${cssVer}`)
     .replace(/(assets\/js\/main\.js)(?=["'])/g, `$1?v=${jsVer}`)
-    .replace(/(assets\/pdf\/WQ_CV\.pdf)(?=["'])/g, `$1?v=${cvVer}`);
+    .replace(/(assets\/pdf\/[^"']+\.pdf)(?=["'])/g, (m) => {
+      const h = fileHash(m);
+      return h ? `${m}?v=${h}` : m;
+    });
 
   const tmpl = read(path.join(ROOT, 'src/index.template.html'));
   const friends = renderFriendsData();

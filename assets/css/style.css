@@ -216,6 +216,17 @@ strong, b { color: var(--text); font-weight: 600; }
 }
 .profile-email:hover { color: var(--text); }
 
+.profile-cv-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+.cv-sep {
+  color: var(--border-hover);
+  font-size: 13.5px;
+  user-select: none;
+}
 .profile-cv {
   display: inline-flex;
   align-items: center;

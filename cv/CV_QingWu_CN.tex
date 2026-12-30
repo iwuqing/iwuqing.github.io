@@ -1,0 +1,286 @@
+%!TEX program = xelatex
+% ============================================================================
+% 个人简历 — 吴晴（中文版）
+% 参照 CV_XuanyuTian.pdf 极简双栏学术风格（A4，FiraSans + 思源黑体，#0072CE / #FF481F）
+% 推荐使用 XeLaTeX / Tectonic / Overleaf (XeLaTeX) 编译。
+% 本地优先加载 ./fonts/SourceHanSansSC-*.otf；在 Overleaf 编译时自动回退为 Noto Sans CJK SC。
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,left=48pt,right=48pt,top=50pt,bottom=48pt]{geometry}
+\usepackage[sfdefault,light,semibold,lining]{FiraSans}
+\usepackage{xeCJK}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage[normalem]{ulem}
+
+% 精确还原 CV_XuanyuTian.pdf 配色 + 协调的学术超链接蓝
+\definecolor{accent}{RGB}{0, 114, 206}      % #0072CE
+\definecolor{linkblue}{RGB}{0, 98, 180}     % #0062B4
+\definecolor{highlight}{RGB}{255, 72, 31}   % #FF481F
+\definecolor{subgray}{RGB}{75, 85, 99}      % 柔和副标题深灰（替代中文斜体层次）
+
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,citecolor=linkblue]{hyperref}
+
+\renewcommand{\ULdepth}{1.6pt}
+\renewcommand{\ULthickness}{0.4pt}
+
+% 英文 Regular 字重（用于页眉联系方式，等高数字）
+\newfontfamily\firareg[Numbers=Lining]{FiraSans-Regular.otf}
+
+% 中文字体：选用 Normal + Bold 组合以精确匹配 FiraSans Light + SemiBold 的字重与字高；
+% Overleaf 上自动回退为 Noto Sans CJK SC
+\IfFileExists{./fonts/SourceHanSansSC-Normal.otf}{%
+  \setCJKmainfont[
+    Path = ./fonts/,
+    Extension = .otf,
+    UprightFont = *-Normal,
+    BoldFont = *-Bold,
+    ItalicFont = *-Normal,
+    BoldItalicFont = *-Bold,
+    Scale = 0.95
+  ]{SourceHanSansSC}%
+  \setCJKsansfont[
+    Path = ./fonts/,
+    Extension = .otf,
+    UprightFont = *-Normal,
+    BoldFont = *-Bold,
+    ItalicFont = *-Normal,
+    BoldItalicFont = *-Bold,
+    Scale = 0.95
+  ]{SourceHanSansSC}%
+  \newCJKfontfamily\cjkheader[
+    Path = ./fonts/,
+    Extension = .otf,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    Scale = 0.95
+  ]{SourceHanSansSC}%
+  \newCJKfontfamily\cjksec[
+    Path = ./fonts/,
+    Extension = .otf,
+    UprightFont = *-Regular,
+    Scale = 0.97
+  ]{SourceHanSansSC}%
+}{%
+  \setCJKmainfont[Scale=0.95]{Noto Sans CJK SC}%
+  \setCJKsansfont[Scale=0.95]{Noto Sans CJK SC}%
+  \newCJKfontfamily\cjkheader[Scale=0.95]{Noto Sans CJK SC}%
+  \newCJKfontfamily\cjksec[Scale=0.97]{Noto Sans CJK SC}%
+}
+
+\xeCJKsetup{CJKecglue=\hskip 0.18em plus 0.08em minus 0.04em}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% 顶部联系方式字重（FiraSans Regular + 思源黑体 Regular）
+\newcommand{\headerfont}{\firareg\cjkheader}
+
+% 作者姓名高亮（加粗，无下划线）与会议/期刊名（斜体 + 可换行细下划线）
+\newcommand{\me}{\textbf{Q. Wu}}
+\newcommand{\mestar}{\textbf{Q. Wu}*}
+\newcommand{\mecn}{\textbf{吴晴}}
+\newcommand{\venue}[1]{{\itshape\uline{#1}}}
+
+% 亮点标签（橙红色星标）
+\newcommand{\badge}[1]{\,{\color{highlight}$\star$\,#1}}
+
+% 双栏主体：左侧 74pt 右对齐栏目名 + 12pt 间距 + 右侧 414pt 内容区
+\newlength{\cvleftw}
+\setlength{\cvleftw}{74pt}
+\newlength{\cvgap}
+\setlength{\cvgap}{12pt}
+\newlength{\cvindent}
+\setlength{\cvindent}{\dimexpr\cvleftw+\cvgap\relax}
+
+\newenvironment{cvbody}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\cvindent}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\labelwidth}{0pt}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+  }\item\relax
+  \fontsize{9}{13.2}\selectfont
+}{%
+  \end{list}%
+}
+
+% 左侧栏目标题：\color 置于 \parbox[t] 外部，确保首行基线与右侧标题齐平
+\newcommand{\cvsection}[1]{%
+  \par\vspace{18pt}%
+  \noindent\leavevmode\llap{%
+    \raisebox{-0.2pt}[0pt][0pt]{%
+      {\color{accent}\parbox[t]{\cvleftw}{%
+        \raggedleft\cjksec\fontsize{11.2}{13.5}\selectfont #1%
+      }}%
+    }\hspace{\cvgap}%
+  }\ignorespaces
+}
+
+\newcommand{\cvfirstsection}[1]{%
+  \par\vspace{19pt}%
+  \noindent\leavevmode\llap{%
+    \raisebox{-0.2pt}[0pt][0pt]{%
+      {\color{accent}\parbox[t]{\cvleftw}{%
+        \raggedleft\cjksec\fontsize{11.2}{13.5}\selectfont #1%
+      }}%
+    }\hspace{\cvgap}%
+  }\ignorespaces
+}
+
+\newcommand{\cvhead}[1]{{\fontsize{10.1}{13}\selectfont\textbf{#1}}}
+\newcommand{\cvsub}[1]{{\fontsize{9}{12.8}\selectfont\color{subgray}#1}}
+
+% 标准悬挂缩进条目列表（统一用于研究方向、工作经历、教育经历及教学经历）
+\newenvironment{cvbullets}{%
+  \begin{itemize}[leftmargin=16pt,label=\textbullet,labelsep=5pt,itemsep=1.5pt,topsep=1.8pt,parsep=0pt,partopsep=0pt]%
+  \fontsize{9}{12.8}\selectfont
+}{%
+  \end{itemize}%
+}
+
+\newenvironment{publist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{16.5pt}%
+    \setlength{\labelwidth}{12pt}%
+    \setlength{\labelsep}{4.5pt}%
+    \setlength{\itemsep}{4pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{5pt}%
+    \setlength{\partopsep}{0pt}%
+  }\fontsize{9}{11.5}\selectfont\emergencystretch=1.5em\interlinepenalty=10000
+}{%
+  \end{list}%
+}
+\newcommand{\pubitem}[1]{\item[\hfill#1.]}
+
+\begin{document}
+
+% ============================================================================
+% 顶部页眉（极简国际学术风格）
+% ============================================================================
+\noindent
+\begin{minipage}[b]{0.46\textwidth}
+  {\cjkheader\fontsize{28}{32}\selectfont\textbf{\color{accent}吴\hspace{0.06em}晴}}%
+  \hspace{0.55em}{\cjksec\fontsize{13.5}{16}\selectfont\color{accent}工学博士}
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{0.52\textwidth}
+  \raggedleft\headerfont\fontsize{8.8}{13}\selectfont
+  \faHome\hspace{5pt}\href{https://iwuqing.github.io}{iwuqing.github.io}\\
+  \faEnvelope\hspace{5pt}\href{mailto:wuqingokay@gmail.com}{wuqingokay@gmail.com}\\
+  \faGraduationCap\hspace{5pt}\href{https://scholar.google.com/citations?user=A1E80HUAAAAJ}{scholar.google.com/citations?user=A1E80HUAAAAJ}
+\end{minipage}
+
+\vspace{8pt}
+\noindent\rule{\textwidth}{0.6pt}
+
+% ============================================================================
+% 主体内容
+% ============================================================================
+\begin{cvbody}
+
+% --- 研究方向 ---
+\cvfirstsection{研究方向}%
+\cvhead{多模态医学基础模型}
+\begin{cvbullets}
+  \item 聚焦人工智能与医学影像交叉领域，重点探索多模态医学影像的统一表征学习与知识迁移，提升模型在不同临床任务中的泛化能力与应用价值。
+\end{cvbullets}
+\vspace{4.5pt}
+\noindent\cvhead{物理模型驱动的无监督医学影像重建}
+\begin{cvbullets}
+  \item 围绕 CT 金属伪影去除、MRI 运动校正、稀疏视角/CBCT 重建及能谱 CT 分解等复杂医学成像问题，探索物理先验驱动的无监督重建方法。
+\end{cvbullets}
+
+% --- 工作经历 ---
+\cvsection{工作经历}%
+\cvhead{蚂蚁集团 · 蚂蚁健康事业群 · 医疗 AI 实验室}\hfill 中国，杭州
+\begin{cvbullets}
+  \item 职位：医疗多模态算法研究员（{\color{highlight}蚂蚁星 Plan-A 计划 · 蚂蚁集团顶尖 AI 人才专项}）\hfill 2026/02 -- 至今
+  \item 主管：\href{https://www.cs.jhu.edu/~lelu/}{吕乐博士}（蚂蚁健康事业群副总裁、蚂蚁技术研究院副院长）
+\end{cvbullets}
+
+% --- 教育经历 ---
+\cvsection{教育经历}%
+\cvhead{上海科技大学}\hfill 中国，上海
+\begin{cvbullets}
+  \item 学位：工学博士（电子科学与技术）\hfill 2020/09 -- 2026/01
+  \item 导师：\href{https://sist.shanghaitech.edu.cn/zhangyy8/main.htm}{张玉瑶副教授}（博士生导师、研究员）
+\end{cvbullets}
+\vspace{5pt}
+\noindent\cvhead{中国地质大学（武汉）}\hfill 中国，武汉
+\begin{cvbullets}
+  \item 学位：工学本科（通信工程）\hfill 2016/09 -- 2020/07
+\end{cvbullets}
+
+% --- 论文成果 ---
+\cvsection{论文成果}%
+\cvhead{代表性论文}{\fontsize{9}{12.5}\selectfont （“*”表示共同第一作者）}\par
+\vspace{4.5pt}
+\noindent\cvsub{会议论文}
+\begin{publist}
+  \pubitem{1} \me, X. Tian, C. Du, H. Zhang, X. Wang, L. Lu, and Y. Zhang, ``Disentangled learning improves implicit neural representations for medical reconstruction,'' \venue{ICLR}, 2027.
+  \pubitem{2} \me, H. Wei, J. Yu, and Y. Zhang, ``Unsupervised multi-parameter inverse solving for reducing ring artifacts in 3D X-ray CBCT,'' \venue{AAAI}, vol. 40, no. 13, pp. 10709--10717, 2026.
+  \pubitem{3} \mestar, C. Du*, X. Tian, J. Yu, Y. Zhang, and H. Wei, ``Moner: Motion correction in undersampled radial MRI with unsupervised neural representation,'' \venue{ICLR}, pp. 70680--70701, 2025.\badge{Spotlight [Top 5.1\%]}
+  \pubitem{4} \me, L. Chen, C. Wang, H. Wei, S. K. Zhou, J. Yu, and Y. Zhang, ``Unsupervised polychromatic neural representation for CT metal artifact reduction,'' \venue{NeurIPS}, vol. 36, pp. 69605--69624, 2023.
+  \pubitem{5} \me, X. Li, H. Wei, J. Yu, and Y. Zhang, ``Joint rigid motion correction and sparse-view CT via self-calibrating neural field,'' \venue{IEEE ISBI}, pp. 1--5, 2023.
+  \pubitem{6} \me, Y. Li, L. Xu, R. Feng, H. Wei, Q. Yang, B. Yu, X. Liu, J. Yu, and Y. Zhang, ``IREM: High-resolution magnetic resonance image reconstruction via implicit neural representation,'' \venue{MICCAI}, pp. 65--74, 2021.\badge{Early Accepted [Top 13\%]}
+\end{publist}
+
+\vspace{1.5pt}
+\noindent\cvsub{期刊论文}
+\begin{publist}
+  \pubitem{1} \me, H. Wei, J. Yu, S. K. Zhou, and Y. Zhang, ``JSolver: Joint spectrum estimation and multi-material decomposition from single-energy CT projections,'' \venue{IEEE Trans. Image Process. (TIP)}, Accepted.
+  \pubitem{2} H. Le*, \mestar, B. Li, Y. Zhang, and H. Wei, ``Unsupervised high-resolution 3D MRI motion correction via physics-informed implicit neural representations,'' \venue{Med. Image Anal. (MedIA)}, vol. 115, p. 104335, 2027.
+  \pubitem{3} \me, X. Guo, L. Chen, Y. Liu, W. Ren, Y. Zhang, S. K. Zhou, J. Yu, and Y. Zhang, ``Solving energy-independent density for CT metal artifact reduction via neural representation,'' \venue{IEEE Trans. Radiat. Plasma Med. Sci. (TRPMS)}, 2026.
+  \pubitem{4} \me, R. Feng, H. Wei, J. Yu, and Y. Zhang, ``Self-supervised coordinate projection network for sparse-view computed tomography,'' \venue{IEEE Trans. Comput. Imag. (TCI)}, vol. 9, pp. 517--529, 2023.\badge{IEEE Signal Processing Society Top 25 Most Downloaded Article (Sept. 2023 -- Sept. 2024)}
+  \pubitem{5} \me, Y. Li, Y. Sun, Y. Zhou, H. Wei, J. Yu, and Y. Zhang, ``An arbitrary scale super-resolution approach for 3D MR images via implicit neural representation,'' \venue{IEEE J. Biomed. Health Inform. (J-BHI)}, vol. 27, no. 2, pp. 1004--1015, 2023.
+  \pubitem{6} C. Rao*, \mestar, P. Zhou, J. Yu, Y. Zhang, and X. Lou, ``An energy-efficient accelerator for medical image reconstruction from implicit neural representation,'' \venue{IEEE Trans. Circuits Syst. I: Reg. Papers (TCAS-I)}, vol. 70, no. 4, pp. 1625--1638, 2023.
+\end{publist}
+
+% --- 专利 ---
+\cvsection{专利成果}%
+\cvhead{国际及中国专利}
+\begin{publist}
+  \pubitem{1} J. Yu, Y. Zhang, X. Lou, \me, C. Rao, and J. Yang, ``Real-time volumetric rendering,'' \textit{US Patent} \mbox{US20240371078A1}.
+  \pubitem{2} J. Yu, Y. Zhang, L. Xu, Y. Li, and \me, ``Method for high-resolution image reconstruction,'' \textit{US Patent} \mbox{US20240273672A1}.
+  \pubitem{3} J. Yu, Y. Zhang, and \me, ``System and method for near real-time and unsupervised coordinate projection network for computed tomography images reconstruction,'' \textit{PCT Patent} \mbox{WOCN23104806}.
+  \pubitem{4} 张玉瑶, 虞晶怡, 魏红江, \mecn, 陈利瑄, ``一种基于无监督密度神经表示的 CT 金属伪影消除方法,'' \mbox{中国专利} \mbox{CN202410392335.6}.
+  \pubitem{5} 张玉瑶, 杜晨赫, 林希越, \mecn, 田烜宇, 虞晶怡, ``基于扩散模型和隐式神经表达的 CT 有限角重建方法,'' \mbox{中国专利} \mbox{CN202410294260.8}.
+\end{publist}
+
+% --- 教学经历 ---
+\cvsection{教学经历}%
+\cvhead{CS276：计算摄影学}\hfill 2022/10 -- 2023/10\par
+\cvsub{课程讲座 · 上海科技大学（2022、2023 年秋学期）}
+\begin{cvbullets}
+  \item 介绍无监督隐式神经表示在稀疏视角 CT 重建、金属伪影去除等任务中的应用。
+  \item 设计课程作业，包括滤波反投影和隐式神经表示等 CT 重建算法的实现与性能对比分析。
+\end{cvbullets}
+\vspace{5pt}
+\noindent\cvhead{CS270B：高级数字图像处理}\hfill 2023/03 -- 2023/06\par
+\cvsub{课程助教 · 上海科技大学（2023 年春学期）}
+\begin{cvbullets}
+  \item 讲授实验课，帮助学生搭建编程环境、分析与调试代码，并解答实验问题。
+  \item 根据教学计划设计课程作业与项目，并按教学要求完成作业批改和最终评分。
+\end{cvbullets}
+
+% --- 学术服务 ---
+\cvsection{学术服务}%
+\cvhead{期刊审稿人：}IEEE TPAMI、IEEE TIP、MedIA、IEEE TMI、IEEE TNNLS、IEEE TCI、IEEE J-BHI、JCDE\par
+\vspace{4pt}
+\cvhead{会议审稿人：}NeurIPS、ICML、ICLR、CVPR、ECCV、AAAI、MICCAI、IEEE ISBI
+
+\end{cvbody}
+
+\end{document}

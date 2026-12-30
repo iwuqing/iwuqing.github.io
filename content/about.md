@@ -4,6 +4,8 @@ name_cn: 吴晴
 tagline: "Senior Algorithm Engineer · Medical AI Lab, [Ant Group](https://www.antgroup.com/en)"
 photo: assets/img/660.png
 email: wuqingokay@gmail.com
+cv_en: assets/pdf/CV_QingWu_EN.pdf
+cv_cn: assets/pdf/CV_QingWu_CN.pdf
 topics:
  - Multi-Modality Medical Foundation Model
  - Physical-Grounded Medical Reconstruction
