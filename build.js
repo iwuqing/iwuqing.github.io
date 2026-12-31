@@ -76,15 +76,37 @@ function isoKey(iso) {
   return isNaN(d) ? String(iso) : d.toISOString().slice(0, 10);
 }
 
-function readPngDimensions(relPath) {
+function readImageDimensions(relPath) {
   try {
     const abs = path.join(ROOT, relPath);
     const buf = fs.readFileSync(abs);
     if (buf.length >= 24 && buf.readUInt32BE(0) === 0x89504e47) {
       return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
     }
+    if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i < buf.length) {
+        if (buf[i] !== 0xff) { i++; continue; }
+        const marker = buf[i + 1];
+        if (marker >= 0xc0 && marker <= 0xc3) {
+          return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+        }
+        i += 2 + buf.readUInt16BE(i + 2);
+      }
+    }
   } catch {}
   return null;
+}
+
+function paperLinkIcon(text, url) {
+  const t = String(text || '').trim();
+  if (/^pdf$/i.test(t)) return 'far fa-file-pdf';
+  if (/^code$/i.test(t)) return /github\.com/i.test(url || '') ? 'fab fa-github' : 'fas fa-code';
+  if (/project|website|page/i.test(t)) return 'fas fa-globe';
+  if (/video|talk/i.test(t)) return 'far fa-circle-play';
+  if (/slide|ppt/i.test(t)) return 'fas fa-person-chalkboard';
+  if (/data/i.test(t)) return 'fas fa-database';
+  return 'fas fa-up-right-from-square';
 }
 
 const SHORT_INSTITUTIONS = [
@@ -162,24 +184,35 @@ function renderAbout(sidebarFriendsHtml) {
   }).join('');
 
   const [emailUser, emailDomain] = (fm.email || '').split('@');
-  const dims = fm.photo ? readPngDimensions(fm.photo) : null;
+  const dims = fm.photo ? readImageDimensions(fm.photo) : null;
   const sizeAttrs = dims ? ` width="${dims.width}" height="${dims.height}"` : '';
   const cvEn = fm.cv_en || 'assets/pdf/CV_QingWu_EN.pdf';
   const cvCn = fm.cv_cn || '';
-  const cvLinks = cvCn
-    ? `<span class="cv-label">Curriculum Vitae:</span><a class="profile-cv" href="${esc(cvEn)}" target="_blank" rel="noopener" aria-label="Curriculum Vitae (English)">EN</a><span class="cv-sep" aria-hidden="true">·</span><a class="profile-cv" href="${esc(cvCn)}" target="_blank" rel="noopener" aria-label="Curriculum Vitae (Chinese)">CN</a>`
-    : `<a class="profile-cv" href="${esc(cvEn)}" target="_blank" rel="noopener">Curriculum Vitae</a>`;
+  const cvBlock = cvCn
+    ? `<div class="profile-cv-block" aria-label="Curriculum Vitae">
+          <h2 class="sidebar-section-title">Curriculum Vitae</h2>
+          <div class="profile-cv-links">
+            <a class="profile-cv" href="${esc(cvEn)}" target="_blank" rel="noopener" aria-label="Curriculum Vitae (English)">EN</a>
+            <span class="cv-sep" aria-hidden="true">·</span>
+            <a class="profile-cv" href="${esc(cvCn)}" target="_blank" rel="noopener" aria-label="Curriculum Vitae (Chinese)">CN</a>
+          </div>
+        </div>`
+    : `<div class="profile-cv-block" aria-label="Curriculum Vitae">
+          <div class="profile-cv-links">
+            <a class="profile-cv" href="${esc(cvEn)}" target="_blank" rel="noopener">Curriculum Vitae</a>
+          </div>
+        </div>`;
 
   return {
     profile: `
       <aside class="profile" aria-label="Personal profile">
-        <img class="profile-photo" src="${esc(fm.photo)}" alt="Photo of ${esc(fm.name)}"${sizeAttrs} fetchpriority="high" decoding="async" />
+        <div class="profile-photo-frame"><img src="${esc(fm.photo)}" alt="Photo of ${esc(fm.name)}"${sizeAttrs} fetchpriority="high" decoding="async" /></div>
         <div class="profile-identity">
-          <h1>${esc(fm.name || '')}${fm.name_cn ? `<span class="cn">${esc(fm.name_cn)}</span>` : ''}</h1>
+          <h1>${esc(fm.name || '')}${fm.name_cn ? `<span class="cn" lang="zh-CN">${esc(fm.name_cn)}</span>` : ''}</h1>
         </div>
         ${socials ? `<div class="social-row">${socials}</div>` : ''}
         ${fm.email ? `<div><button type="button" class="profile-email" data-copy-email="${esc(fm.email)}" title="Click to copy email">${esc(emailUser)} <span class="at">[at]</span> ${esc(emailDomain)}</button></div>` : ''}
-        <div class="profile-cv-row">${cvLinks}</div>${sidebarFriendsHtml}
+        ${cvBlock}${sidebarFriendsHtml}
       </aside>`.trim(),
     about: `${md(body)}${topics ? `<ul class="topic-list">${topics}</ul>` : ''}`,
   };
@@ -240,7 +273,8 @@ function renderPublications() {
     const primaryParts = [];
     if (!p.thumb && venueText) primaryParts.push(`<span class="pub-venue">${esc(venueText)}</span>`);
     for (const l of (p.links || [])) {
-      primaryParts.push(`<a href="${esc(l.url)}" class="paper-link" target="_blank" rel="noopener">${esc(l.text)}</a>`);
+      const icon = paperLinkIcon(l.text, l.url);
+      primaryParts.push(`<a href="${esc(l.url)}" class="paper-link" target="_blank" rel="noopener"><i class="${icon}" aria-hidden="true"></i><span class="paper-link-text">${esc(l.text)}</span></a>`);
     }
     const primaryCluster = primaryParts.length
       ? `<span class="pub-meta-primary">${primaryParts.join('<span class="meta-dot" aria-hidden="true">·</span>')}</span>`
@@ -282,7 +316,7 @@ function build() {
   const withAssetHashes = (html) => html
     .replace(/(assets\/css\/style\.css)(?=["'])/g, `$1?v=${cssVer}`)
     .replace(/(assets\/js\/main\.js)(?=["'])/g, `$1?v=${jsVer}`)
-    .replace(/(assets\/pdf\/[^"']+\.pdf)(?=["'])/g, (m) => {
+    .replace(/(assets\/(?:pdf|img)\/[^"']+\.(?:pdf|jpg|jpeg|png))(?=["'])/g, (m) => {
       const h = fileHash(m);
       return h ? `${m}?v=${h}` : m;
     });
